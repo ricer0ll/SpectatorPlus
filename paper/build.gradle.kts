@@ -34,7 +34,6 @@ tasks {
     }
 
     runServer {
-        // "26.3.build.265-stable" -> "26.3"
-        minecraftVersion(project.property("paper_version").toString().substringBefore(".build"))
+        minecraftVersion(property("minecraft_version").toString())
     }
 }

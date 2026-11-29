@@ -9,9 +9,13 @@ with spectator mode.
 
 ## Features
 
-- Show the held item and health of the spectated player
+- Show the held item, hands, and health of the spectated player
+  - Hands follow the spectated player's skin, main arm, swing and item use animations, view bobbing, and lighting
+  - Also works with shader packs when [Iris](https://modrinth.com/mod/iris) is installed
+- Use the spectated player's held item for the crosshair and attack indicator, including the longer attack range of
+  items such as spears
 - Show the hotbar, health, food, and experience of the spectated player *(Server-side required)*
-- Show the currently open screen of the spectated player, such as when opening a chest or crafting table *(Server-side required)*
+- Show the currently open screen of the spectated player, such as when opening a chest, furnace, crafting table, or crafter *(Server-side required)*
   - If the spectated player has the client-side mod installed as well, it can also show when they open their inventory
   - Additionally, when pressing the normal inventory keybind, the spectated player's inventory will be opened
   - Currently this feature is only supported on servers running Paper
@@ -22,6 +26,32 @@ with spectator mode.
 In order for all of the mod's features to be enabled, the mod needs to be installed on the server side as well.
 This is because Minecraft normally does not send some needed data to clients. Fabric and Paper are supported for the
 server-side.
+
+## Requirements
+
+SpectatorPlus currently targets **Minecraft 26.3** and requires **Java 25**.
+
+### Fabric
+
+- [Fabric Loader](https://fabricmc.net/) 0.20.1 or newer
+- [Fabric API](https://modrinth.com/mod/fabric-api)
+- Optional: [Cloth Config](https://modrinth.com/mod/cloth-config) and [Mod Menu](https://modrinth.com/mod/modmenu)
+  for the in-game configuration screen
+
+### Paper
+
+- [Paper](https://papermc.io/) 26.3
+
+## Building
+
+```sh
+./gradlew build
+```
+
+The Fabric mod and Paper plugin jars are written to `fabric/build/libs/` and `paper/build/libs/`.
+
+To start a local Paper 26.3 test server with the plugin installed, run `./gradlew :spectatorplus-paper:runServer`. The
+server runs in `paper/run/`. For a Fabric development client, run `./gradlew :spectatorplus-fabric:runClient`.
 
 ## Permissions
 

@@ -1,13 +1,17 @@
 package com.hpfxd.spectatorplus.fabric.client.mixin;
 
+import com.hpfxd.spectatorplus.fabric.client.SpectatorClientMod;
 import com.hpfxd.spectatorplus.fabric.client.render.SpectatedHands;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.extract.LevelExtractor;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
@@ -36,5 +40,19 @@ public abstract class LevelExtractorMixin {
     private boolean spectatorplus$cameraIsOnFire(LocalPlayer player, Operation<Boolean> original) {
         final Entity camera = Minecraft.getInstance().getCameraEntity();
         return camera != null ? camera.isOnFire() : original.call(player);
+    }
+
+    /**
+     * Hide other spectators from the world when configured to. Entities are no longer rendered one by one in
+     * LevelRenderer.renderEntity, so leave them out of entity extraction instead.
+     */
+    @ModifyExpressionValue(method = "extractVisibleEntities", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/extract/LevelExtractor;isEntityVisible(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/culling/Frustum;DDDFJ)Z"))
+    private boolean spectatorplus$hideOtherSpectators(boolean original, @Local Entity entity) {
+        final Minecraft minecraft = Minecraft.getInstance();
+        if (original && !SpectatorClientMod.config.showSpectators && minecraft.player != null && minecraft.player.isSpectator()
+                && entity instanceof final RemotePlayer player && player.isSpectator()) {
+            return false;
+        }
+        return original;
     }
 }

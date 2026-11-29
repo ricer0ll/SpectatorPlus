@@ -35,7 +35,7 @@ public abstract class LivingEntityMixin extends Entity {
 
     @Unique
     private boolean isBreakingBlock() {
-        return ((LevelRendererAccessor) Minecraft.getInstance().levelRenderer).getDestroyingBlocks().containsKey(this.getId());
+        return ((ClientLevelAccessor) Minecraft.getInstance().level).getDestroyingBlocks().containsKey(this.getId());
     }
 
     @Unique

@@ -10,8 +10,6 @@
     "ExperienceBarMixin",
     "GameRendererMixin",
     "HudMixin",
-    "LevelRendererAccessor",
-    "LevelRendererMixin",
     "LevelExtractorMixin",
     "LivingEntityMixin",
     "LocalPlayerAccessor",

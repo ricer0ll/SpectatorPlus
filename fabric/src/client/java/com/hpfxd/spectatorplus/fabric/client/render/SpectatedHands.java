@@ -1,6 +1,7 @@
 package com.hpfxd.spectatorplus.fabric.client.render;
 
 import com.hpfxd.spectatorplus.fabric.client.SpectatorClientMod;
+import com.hpfxd.spectatorplus.fabric.client.mixin.LivingEntityAccessor;
 import com.hpfxd.spectatorplus.fabric.client.util.SpecUtil;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.DeltaTracker;
@@ -109,6 +110,17 @@ public final class SpectatedHands {
         final ItemStack nextOffHand = player.getOffhandItem();
 
         if (spectated != player) {
+            if (spectated != null && spectated.getUUID().equals(player.getUUID())) {
+                // The same player was re-created on the client, which happens when the server untracks and re-tracks
+                // them after a long-distance teleport. The new entity's attack and item swap tickers start at 0, which
+                // would lower their hands as if they had just swapped items, and the hands stay down for as long as
+                // the new entity isn't ticked. Carry the tickers over so the hands stay as they were.
+                final LivingEntityAccessor oldEntity = (LivingEntityAccessor) spectated;
+                final LivingEntityAccessor newEntity = (LivingEntityAccessor) player;
+                newEntity.setAttackStrengthTicker(oldEntity.getAttackStrengthTicker());
+                newEntity.setItemSwapTicker(oldEntity.getItemSwapTicker());
+            }
+
             // First tick of spectating a new player: show their items fully raised without an equip animation
             spectated = player;
             mainHandItem = nextMainHand;

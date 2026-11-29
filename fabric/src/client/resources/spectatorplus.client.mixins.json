@@ -12,6 +12,7 @@
     "GameRendererMixin",
     "HudMixin",
     "LevelExtractorMixin",
+    "LivingEntityAccessor",
     "LivingEntityMixin",
     "LocalPlayerAccessor",
     "LocalPlayerMixin",

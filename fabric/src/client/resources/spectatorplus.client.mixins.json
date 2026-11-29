@@ -1,6 +1,7 @@
 {
   "required": true,
   "package": "com.hpfxd.spectatorplus.fabric.client.mixin",
+  "plugin": "com.hpfxd.spectatorplus.fabric.client.compat.CompatMixinPlugin",
   "compatibilityLevel": "JAVA_25",
   "client": [
     "CameraMixin",
@@ -20,6 +21,7 @@
     "ScreenEffectRendererMixin",
     "SpectatorGuiAccessor",
     "SpectatorMenuAccessor",
+    "compat.IrisHandRendererMixin",
     "screen.AbstractContainerMenuMixin",
     "screen.AbstractContainerScreenMixin",
     "screen.AbstractRecipeBookScreenAccessor",

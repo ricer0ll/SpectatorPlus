@@ -19,6 +19,7 @@ import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
@@ -32,6 +33,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -147,6 +149,22 @@ public abstract class HudMixin {
             return player.getCurrentItemAttackStrengthDelay();
         }
         return instance.getCurrentItemAttackStrengthDelay();
+    }
+
+    @ModifyExpressionValue(method = "extractCrosshair(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getActiveItem()Lnet/minecraft/world/item/ItemStack;"))
+    private ItemStack spectatorplus$fixCrosshairAttackRangeItem(ItemStack original) {
+        if (this.minecraft.getCameraEntity() instanceof Player player) {
+            return player.getActiveItem();
+        }
+        return original;
+    }
+
+    @ModifyArg(method = "extractCrosshair(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/component/AttackRange;isInRange(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)Z"), index = 0)
+    private LivingEntity spectatorplus$fixCrosshairAttackRangeAttacker(LivingEntity attacker) {
+        if (this.minecraft.getCameraEntity() instanceof Player player) {
+            return player;
+        }
+        return attacker;
     }
 
     @Redirect(method = "extractSelectedItemName(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;canHurtPlayer()Z"))

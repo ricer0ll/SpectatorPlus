@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -22,5 +23,12 @@ public abstract class LocalPlayerMixin {
     private double spectatorplus$modifyEntityInteractionRange(double original) {
         final AbstractClientPlayer spectated = SpecUtil.getCameraPlayer(Minecraft.getInstance());
         return spectated != null ? spectated.entityInteractionRange() : original;
+    }
+
+    @ModifyExpressionValue(method = "raycastHitResult", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getActiveItem()Lnet/minecraft/world/item/ItemStack;"))
+    private ItemStack spectatorplus$useSpectatedAttackRangeItem(ItemStack original) {
+        // Items with an ATTACK_RANGE component (e.g. spears) change what the crosshair targets
+        final AbstractClientPlayer spectated = SpecUtil.getCameraPlayer(Minecraft.getInstance());
+        return spectated != null ? spectated.getActiveItem() : original;
     }
 }

@@ -1,6 +1,7 @@
 plugins {
     id("spectatorplus.platform")
     id("io.papermc.paperweight.userdev") version "2.0.0-beta.24"
+    id("xyz.jpenilla.run-paper") version "3.1.0"
 }
 
 description = "Paper server-side companion for the SpectatorPlus mod"
@@ -30,5 +31,10 @@ tasks {
                 )
             )
         }
+    }
+
+    runServer {
+        // "26.3.build.265-stable" -> "26.3"
+        minecraftVersion(project.property("paper_version").toString().substringBefore(".build"))
     }
 }

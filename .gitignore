@@ -34,3 +34,6 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### run-paper ###
+paper/run/

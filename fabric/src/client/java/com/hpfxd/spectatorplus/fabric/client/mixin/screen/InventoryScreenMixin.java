@@ -15,12 +15,19 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.InventoryMenu;
 import org.objectweb.asm.Opcodes;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(InventoryScreen.class)
 public abstract class InventoryScreenMixin extends AbstractContainerScreen<InventoryMenu> {
+    @Unique
+    private static @Nullable InventoryMenu spectatorplus$pendingSyncedMenu;
+
     public InventoryScreenMixin(InventoryMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
     }
@@ -37,9 +44,19 @@ public abstract class InventoryScreenMixin extends AbstractContainerScreen<Inven
         // I'm not aware of a way to check if this is an instance of SyncedInventoryScreen, otherwise I would here
 
         if (ScreenSyncController.isPendingOpen && ScreenSyncController.syncedInventory != null) {
-            return new SyncedInventoryMenu(ScreenSyncController.syncedInventory, true, instance);
+            // The constructor reads inventoryMenu twice (for the screen and for its recipe book component), so both
+            // must receive the same synced menu instance.
+            if (spectatorplus$pendingSyncedMenu == null) {
+                spectatorplus$pendingSyncedMenu = new SyncedInventoryMenu(ScreenSyncController.syncedInventory, true, instance);
+            }
+            return spectatorplus$pendingSyncedMenu;
         }
         return instance.inventoryMenu;
+    }
+
+    @Inject(method = "<init>(Lnet/minecraft/world/entity/player/Player;)V", at = @At("RETURN"))
+    private void spectatorplus$clearPendingSyncedMenu(Player player, CallbackInfo ci) {
+        spectatorplus$pendingSyncedMenu = null;
     }
 
     @Redirect(

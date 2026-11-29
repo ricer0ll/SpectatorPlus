@@ -7,6 +7,12 @@ with spectator mode.
 
 ![Screenshot showing two Minecraft instances, one spectating the other](img/demo.png?raw=true)
 
+## Credits
+
+SpectatorPlus was created by [hpfxd](https://github.com/hpfxd). This repository is a fork of the original
+[hpfxd/SpectatorPlus](https://github.com/hpfxd/SpectatorPlus), updated for Minecraft 26.3. All credit for the original
+mod goes to them.
+
 ## Features
 
 - Show the held item, hands, and health of the spectated player

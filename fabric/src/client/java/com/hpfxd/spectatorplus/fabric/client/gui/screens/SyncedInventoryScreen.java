@@ -36,11 +36,10 @@ public class SyncedInventoryScreen extends InventoryScreen {
         final Inventory playerInventory = menu.getOwner().getInventory();
         final Inventory fakeInventory = menu.getInventory();
 
-        for (int slot = 0; slot < playerInventory.armor.size(); slot++) {
-            fakeInventory.armor.set(slot, playerInventory.armor.get(slot));
+        // Armor and offhand are stored in the player's EntityEquipment, exposed through these inventory slots
+        for (final int slot : Inventory.EQUIPMENT_SLOT_MAPPING.keySet()) {
+            fakeInventory.setItem(slot, playerInventory.getItem(slot));
         }
-
-        fakeInventory.offhand.set(0, playerInventory.offhand.get(0));
     }
 
     @Override

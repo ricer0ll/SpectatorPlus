@@ -2,7 +2,7 @@ package com.hpfxd.spectatorplus.paper;
 
 import com.destroystokyo.paper.event.player.PlayerStartSpectatingEntityEvent;
 import com.destroystokyo.paper.event.player.PlayerStopSpectatingEntityEvent;
-import com.hpfxd.spectatorplus.paper.util.ReflectionUtil;
+import com.hpfxd.spectatorplus.paper.util.ServerInternals;
 import io.papermc.paper.event.player.PlayerTrackEntityEvent;
 import io.papermc.paper.event.player.PlayerUntrackEntityEvent;
 import org.bukkit.Bukkit;
@@ -43,7 +43,7 @@ public class SpectatorWorkarounds implements Listener {
                 if (spectator.getWorld().equals(target.getWorld())) {
                     if (!this.directTeleportFailed) {
                         try {
-                            ReflectionUtil.directTeleport(spectator, target.getLocation());
+                            ServerInternals.directTeleport(spectator, target.getLocation());
                         } catch (Throwable e) {
                             this.directTeleportFailed = true;
                             this.plugin.getSLF4JLogger().warn("auto-update-position workaround: Failed to call directTeleport, will not try again", e);
@@ -84,7 +84,7 @@ public class SpectatorWorkarounds implements Listener {
 
         if (!this.directTeleportFailed) {
             try {
-                ReflectionUtil.directTeleport(spectator, target.getLocation());
+                ServerInternals.directTeleport(spectator, target.getLocation());
             } catch (Throwable e) {
                 this.directTeleportFailed = true;
             }
@@ -113,7 +113,7 @@ public class SpectatorWorkarounds implements Listener {
                         // attempt to send ClientboundSetCameraPacket directly to the spectator as that's all that is really
                         // needed, and we can try to skip the logic in setSpectatorTarget() which includes teleporting and
                         // calling PlayerStartSpectatingEntityEvent.
-                        ReflectionUtil.sendCameraPacket(spectator, target);
+                        ServerInternals.sendCameraPacket(spectator, target);
                     } catch (Throwable e) {
                         this.cameraPacketFailed = true;
                         this.plugin.getSLF4JLogger().warn("auto-teleport-on-untrack workaround: Failed to send ClientboundSetCameraPacket directly", e);

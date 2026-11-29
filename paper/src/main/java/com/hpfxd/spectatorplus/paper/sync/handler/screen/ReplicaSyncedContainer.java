@@ -1,7 +1,7 @@
 package com.hpfxd.spectatorplus.paper.sync.handler.screen;
 
 import com.hpfxd.spectatorplus.paper.SpectatorPlugin;
-import com.hpfxd.spectatorplus.paper.util.ReflectionUtil;
+import com.hpfxd.spectatorplus.paper.util.ServerInternals;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryType;
@@ -12,7 +12,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public sealed class ReplicaSyncedContainer extends SyncedContainer permits CraftingSyncedContainer {
     /**
-     * Whether calling {@link ReflectionUtil#getContainerProperties(InventoryView)} has failed for this instance.
+     * Whether calling {@link ServerInternals#getContainerProperties(InventoryView)} has failed for this instance.
      * <p>
      * If it failed once, it is likely to fail again, so we use this to avoid calling this method every tick if it for
      * any reason fails on this container, whether that's because of a weird container or unsupported server version.
@@ -43,8 +43,8 @@ public sealed class ReplicaSyncedContainer extends SyncedContainer permits Craft
         if (!this.getPropertiesFailed) {
             try {
                 // Sync all data slots (called a "Property" in Bukkit)
-                ReflectionUtil.getContainerProperties(this.targetView).forEach(this.spectatorView::setProperty);
-            } catch (ReflectiveOperationException e) {
+                ServerInternals.getContainerProperties(this.targetView).forEach(this.spectatorView::setProperty);
+            } catch (RuntimeException e) {
                 this.getPropertiesFailed = true;
                 JavaPlugin.getPlugin(SpectatorPlugin.class).getSLF4JLogger().warn("Failed to retrieve container properties for a replica container", e);
             }

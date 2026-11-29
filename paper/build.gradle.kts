@@ -1,6 +1,6 @@
 plugins {
     id("spectatorplus.platform")
-    id("io.github.goooler.shadow") version "8.1.7"
+    id("io.papermc.paperweight.userdev") version "2.0.0-beta.24"
 }
 
 description = "Paper server-side companion for the SpectatorPlus mod"
@@ -8,13 +8,15 @@ description = "Paper server-side companion for the SpectatorPlus mod"
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
-    maven("https://s01.oss.sonatype.org/content/repositories/snapshots/")
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:${property("paper_version")}")
-
-    implementation("xyz.jpenilla:reflection-remapper:${property("reflection_remapper_version")}")
+    // The dev bundle provides both the Paper API and the (Mojang-named, unobfuscated) server internals.
+    paperweight.paperDevBundle(property("paper_version").toString())
 }
 
 tasks {
@@ -28,24 +30,5 @@ tasks {
                 )
             )
         }
-    }
-
-    shadowJar {
-        archiveVersion = getByName<Jar>("jar").archiveVersion
-        archiveClassifier.set("")
-        from("../LICENSE")
-
-        listOf(
-            "xyz.jpenilla.reflectionremapper",
-            "net.fabricmc.mappingio",
-        ).forEach { relocate(it, "com.hpfxd.spectatorplus.paper.libs.$it") }
-    }
-
-    jar {
-        enabled = false // only output shadow jar
-    }
-
-    named("build") {
-        dependsOn(shadowJar)
     }
 }

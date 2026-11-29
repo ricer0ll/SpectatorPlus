@@ -20,7 +20,7 @@
   "license": "GPL-3.0-or-later",
   "icon": "assets/spectatorplus/icon.png",
   "environment": "*",
-  "accessWidener": "spectatorplus.accesswidener",
+  "accessWidener": "spectatorplus.classtweaker",
   "entrypoints": {
     "main": [
       "com.hpfxd.spectatorplus.fabric.SpectatorMod"
@@ -50,14 +50,14 @@
     }
   ],
   "depends": {
-    "fabricloader": ">=0.15.0",
-    "minecraft": "~1.21.3",
-    "java": ">=21",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
     "fabric-api": "*",
     "fabric-permissions-api-v0": "*"
   },
   "suggests": {
-    "cloth-config": "^16.0.0",
-    "modmenu": "^12.0.0"
+    "cloth-config": ">=26.3.0",
+    "modmenu": ">=21.0.0"
   }
 }
